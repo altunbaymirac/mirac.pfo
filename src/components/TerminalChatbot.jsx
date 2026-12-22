@@ -14,10 +14,13 @@ const RESPONSES_TR = {
     concreteweb: "ConcreteWeb: Building-level LoRa HUB mesh and rescue triage simulation. Beacons are registered to rooms during installation and do not report GPS. /demos/concreteweb has the live demo.",
     dce: "DCE-SOFC: Amonyak yakıtlı hibrid deniz taşıtı. Sıfır CO₂ emisyonu! Arrhenius kimyası ve yakıt hücresi teknolojisi. /demos/dce-sofc'de simülasyon var!",
     geosocial: "Puls: Lokasyon tabanlı sosyal network. React Native + Firebase. GPS tracking ve check-in sistemi. /demos/geosocial'da mockup var!",
-    all: "Mirac 3 büyük proje üzerinde çalışıyor:\n\n1. ConcreteWeb - Acil durum LoRa sistemi\n2. DCE-SOFC - Amonyak hibrid motor\n3. Puls - Lokasyon sosyal app\n\nHangisi hakkında detay istersin?"
+    lidia: "Lidia: Yerel işletmelerin reklamını izleyip o işletmede geçen indirim kazandığın uygulama. Kasım 2026'dan beri App Store'da. lidiamedia.com",
+    sui: "Ekim 2026'da ArfDAO'nun 11 kişilik ekibiyle Singapur'daki Sui Basecamp'te 'Craft Your Own Agentic Wallet' atölyesini verdik. Mirac masalarda katılımcılara yardım etti. Yazısı: /blog/sui-basecamp-singapur",
+    hackathon: "Hackathon projeleri (hepsi ekip işi):\n\n• Kayseri Pixel War - Monad Blitz, zincir üstü harita oyunu\n• TIK - Monad Blitz, anında iş ödemesi\n• Ek İşler - Stellar Hackathon Türkiye",
+    all: "Öne çıkan işler:\n\n1. ConcreteWeb - Acil durum LoRa ağı\n2. Lidia - App Store'da yayında\n3. Sui Basecamp atölyesi\n4. Kayseri Pixel War\n5. Takaslat - Takas platformu\n\nTamamı /projects sayfasında. Hangisini anlatayım?"
   },
   
-  education: "Mirac, Abdullah Gül Üniversitesi (AGÜ) Makine Mühendisliği öğrencisi ve şu anda Altuntas Machinery'de staj yapıyor.",
+  education: "Mirac, Abdullah Gül Üniversitesi (AGÜ) Makine Mühendisliği 2. sınıf öğrencisi. 2026 yazında Altuntas Machinery'de staj yaptı.",
   
   skills: "Beceriler:\n• React, React Native, Firebase\n• Java, JavaScript, Full-stack\n• LoRa, GPS, Mesh Networks\n• Termodinamik, Arrhenius kimyası\n• Mobile app geliştirme",
   
@@ -33,7 +36,7 @@ const RESPONSES_TR = {
     "Anlamadım. 'help' yaz, sana yardımcı olayım!"
   ],
   
-  help: "Şunları sorabilirsin:\n\n• 'projeler' - ConcreteWeb, DCE, Puls\n• 'concreteweb' - ConcreteWeb projesi detay\n• 'eğitim' veya 'okul' - Üniversite bilgisi\n• 'iletişim' - Email, sosyal medya\n• 'beceriler' veya 'skills' - Teknik yetenekler\n• 'oyunlar' - Mini games\n• 'cv' - CV sayfası"
+  help: "Şunları sorabilirsin:\n\n• 'projeler' - Öne çıkan işler\n• 'lidia', 'sui', 'hackathon' - Yeni işler\n• 'concreteweb' - ConcreteWeb projesi detay\n• 'eğitim' veya 'okul' - Üniversite bilgisi\n• 'iletişim' - Email, sosyal medya\n• 'beceriler' veya 'skills' - Teknik yetenekler\n• 'oyunlar' - Mini games\n• 'cv' - CV sayfası"
 }
 
 const RESPONSES_EN = {
@@ -47,10 +50,13 @@ const RESPONSES_EN = {
     concreteweb: "ConcreteWeb: Building-level LoRa HUB mesh and rescue triage simulation. Beacons are registered to rooms during installation and do not report GPS. /demos/concreteweb has the live demo.",
     dce: "DCE-SOFC: An ammonia-fuelled hybrid marine vessel. Zero CO₂ emissions! Arrhenius chemistry and fuel cell technology. There's a simulation at /demos/dce-sofc!",
     geosocial: "Puls: A location-based social network. React Native + Firebase, with GPS tracking and a check-in system. There's a mockup at /demos/geosocial!",
-    all: "Mirac is working on 3 major projects:\n\n1. ConcreteWeb - emergency LoRa system\n2. DCE-SOFC - ammonia hybrid engine\n3. Puls - location-based social app\n\nWhich one would you like to hear more about?"
+    lidia: "Lidia: an app where you watch ads from local businesses and earn discounts to spend there. On the App Store since November 2026. lidiamedia.com",
+    sui: "In October 2026 an 11-person ArfDAO team ran the 'Craft Your Own Agentic Wallet' workshop at Sui Basecamp in Singapore. Mirac helped participants at their tables. Read more: /blog/sui-basecamp-singapur",
+    hackathon: "Hackathon projects (all team work):\n\n• Kayseri Pixel War - Monad Blitz, on-chain map game\n• TIK - Monad Blitz, instant gig payments\n• Ek İşler - Stellar Hackathon Türkiye",
+    all: "Featured work:\n\n1. ConcreteWeb - emergency LoRa network\n2. Lidia - live on the App Store\n3. Sui Basecamp workshop\n4. Kayseri Pixel War\n5. Takaslat - barter platform\n\nEverything is on /projects. Which one should I tell you about?"
   },
 
-  education: "Mirac is a Mechanical Engineering student at Abdullah Gül University (AGÜ) and is currently interning at Altuntas Machinery.",
+  education: "Mirac is a second-year Mechanical Engineering student at Abdullah Gül University (AGÜ) and interned at Altuntas Machinery in summer 2026.",
 
   skills: "Skills:\n• React, React Native, Firebase\n• Java, JavaScript, full-stack\n• LoRa, GPS, mesh networks\n• Thermodynamics, Arrhenius chemistry\n• Mobile app development",
 
@@ -66,7 +72,7 @@ const RESPONSES_EN = {
     "I didn't understand. Type 'help' and I'll show you what I can do!"
   ],
 
-  help: "You can ask me about:\n\n• 'projects' - ConcreteWeb, DCE, Puls\n• 'concreteweb' - ConcreteWeb project details\n• 'education' or 'school' - university info\n• 'contact' - email, social media\n• 'skills' - technical abilities\n• 'games' - mini games\n• 'cv' - CV page"
+  help: "You can ask me about:\n\n• 'projects' - featured work\n• 'lidia', 'sui', 'hackathon' - recent work\n• 'concreteweb' - ConcreteWeb project details\n• 'education' or 'school' - university info\n• 'contact' - email, social media\n• 'skills' - technical abilities\n• 'games' - mini games\n• 'cv' - CV page"
 }
 
 const UI = {
@@ -110,6 +116,15 @@ const getResponse = (message, lang = 'tr') => {
   }
   if (/(puls|geosocial|geo|gps|lokasyon|location|harita)/i.test(msg)) {
     return RESPONSES.projects.geosocial
+  }
+  if (/lidia/i.test(msg)) {
+    return RESPONSES.projects.lidia
+  }
+  if (/(\bsui\b|basecamp|singap|atölye|workshop)/i.test(msg)) {
+    return RESPONSES.projects.sui
+  }
+  if (/(hackathon|pixel ?war|monad|stellar|ek işler|\btik\b)/i.test(msg)) {
+    return RESPONSES.projects.hackathon
   }
   if (/(proje|project|çalışma|work)/i.test(msg)) {
     return RESPONSES.projects.all

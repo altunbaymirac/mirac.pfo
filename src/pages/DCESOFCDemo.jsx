@@ -45,7 +45,7 @@ const LABELS = {
     reactorTemp: 'REAKTÖR SICAKLIK', pressure: 'BASINÇ', conversion: 'DÖNÜŞÜM',
     motorPower: 'MOTOR GÜCÜ', sofcElectric: 'SOFC ELEKTRİK', wtwEff: 'WtW VERİM',
     liveStream: '// CANLI VERİ AKIŞI', temperature: '■ SICAKLIK', conversionLegend: '■ DÖNÜŞÜM',
-    igfCode: L.igfCode,
+    igfCode: 'IGF KOD SERTİFİKASYONU',
     powerHistory: 'GÜÇ ÇIKIŞ GEÇMİŞİ',
     footerDept: '[AGÜ MAKİNE MÜHENDİSLİĞİ]',
     footerSystem: '[DCE-SOFC HİBRİT TAHRİK SİSTEMİ]',

@@ -1,5 +1,189 @@
 export const blogPosts = [
   {
+    slug: 'sui-basecamp-singapur',
+    title: "Kayseri'den Singapur'a: Sui Basecamp'te atölye verdik",
+    date: '2026-12-22',
+    readTime: '4 min',
+    tags: ['Sui', 'ArfDAO', 'AI Agents', 'Workshop'],
+    excerpt: "ArfDAO olarak 11 kişi Singapur'daydık. Kendi cüzdanı olan yapay zeka ajanı kurma atölyesini ve arkasındaki fikri anlatıyorum.",
+    cover: { src: '/img/sui-basecamp.webp', alt: "ArfDAO ekibi Sui Basecamp'te program ekranının önünde", altEn: 'The ArfDAO team in front of the agenda screen at Sui Basecamp' },
+    projectLinks: [
+      { label: 'Atölye sitesi', labelEn: 'Workshop site', href: 'https://suibasecampworkshop.pages.dev', external: true },
+      { label: 'Ajanın kodu', labelEn: 'Agent code', href: 'https://github.com/justbiar/suibasecamp', external: true }
+    ],
+    en: {
+      title: 'From Kayseri to Singapore: Running a Workshop at Sui Basecamp',
+      excerpt: 'Eleven of us from ArfDAO went to Singapore. This is about the workshop we ran on building an AI agent with its own wallet, and the idea behind it.',
+      content: `
+Sui Basecamp took place on 7 and 8 October 2026 at Marina Bay Sands in Singapore. Eleven of us from ArfDAO were there, and we did not go only to watch. We ran a workshop called **Craft Your Own Agentic Wallet**.
+
+Getting there from Kayseri took four flights: Istanbul, Sharjah, Kuala Lumpur, Singapore.
+
+![Three of us from the team at the airport gate](/img/sui/havalimani.webp)
+
+![Orange horizon under the plane wing](/img/sui/ucak.webp "half")![In front of Marina Bay Sands with the Sui Basecamp lanyard](/img/sui/marina-gunduz.webp "half")
+
+## What the workshop was about
+
+We opened the AI Builder Lab programme on 8 October, from 11:00 to 11:30. Our president Biar presented on stage. My job was at the tables: helping participants while they set up and ran the agent on their own computers.
+
+![The empty hall with the Welcome to Sui Basecamp 2026 screen](/img/sui/salon.webp "half")![AI Builder Lab programme board with Craft Your Own Agentic Wallet in the first slot](/img/sui/program.webp "half")
+
+The workshop had three parts:
+
+1. **How software evolved.** From binary to C, from C to Python, and from there to describing what you want in plain language.
+2. **Building an agent.** A TypeScript program that runs on your own machine and picks which tool to use.
+3. **Identity and memory on Sui.** Giving that agent a wallet, a name and a memory that survives a restart.
+
+## Four building blocks
+
+| Block | Tool | What it does |
+| --- | --- | --- |
+| Reasoning | OpenRouter | Chooses which tool to call |
+| Wallet | Sui | Creates a local wallet and reads testnet balances |
+| Identity | SuiNS | Turns a name into an address |
+| Memory | Walrus Memory | Remembers facts between sessions |
+
+The agent is deliberately limited. It reads balances and looks up names, but it cannot transfer money. Testnet is the default network.
+
+## The part worth copying
+
+A language model can write a balance that looks right and is wrong. In this agent the model only selects the tool. The balance or address on the screen comes from verified tool output, never from a sentence the model wrote.
+
+You can see this in the photo from the stage: what the agent prints is labelled "Verified tool data".
+
+![The agent resolving a SuiNS name on the big screen during the workshop](/img/sui/sahne.webp)
+
+The same goes for keys. The wallet key stays in the local application and is not sent to the model.
+
+I think this applies well beyond crypto: **let the model decide what to do, and let ordinary code report what happened.**
+
+## Outside the event
+
+![Marina Bay Sands lit in red at night](/img/sui/marina-gece.webp "half")![At night in front of a temple on Serangoon Road](/img/sui/serangoon.webp "half")
+
+## Try it yourself
+
+The slides and the agent's code are open. You need Git and Node 22, and both links are at the top of this post.
+`
+    },
+    content: `
+Sui Basecamp, 7-8 Ekim 2026'da Singapur'da, Marina Bay Sands'teydi. ArfDAO olarak 11 kişi oradaydık ve sadece izlemeye gitmedik. **Craft Your Own Agentic Wallet** adlı atölyeyi verdik.
+
+Kayseri'den oraya dört uçuşla gidiliyor: İstanbul, Sharjah, Kuala Lumpur, Singapur.
+
+![Ekipten üç kişi havalimanında, kapının önünde](/img/sui/havalimani.webp)
+
+![Uçak kanadının altında turuncu ufuk](/img/sui/ucak.webp "half")![Sui Basecamp yaka kartıyla Marina Bay Sands'in önünde](/img/sui/marina-gunduz.webp "half")
+
+## Atölyede ne vardı?
+
+8 Ekim'de AI Builder Lab programını 11.00-11.30 arasında biz açtık. Sahnede başkanımız Biar anlattı. Benim işim masalardaydı: katılımcılar ajanı kendi bilgisayarlarında kurup çalıştırırken onlara yardım ettim.
+
+![Welcome to Sui Basecamp 2026 yazan ekran ve boş salon](/img/sui/salon.webp "half")![AI Builder Lab program panosu, ilk sırada Craft Your Own Agentic Wallet](/img/sui/program.webp "half")
+
+Atölye üç bölümdü:
+
+1. **Yazılımın evrimi.** İkili koddan C'ye, C'den Python'a, oradan da ne istediğini düz cümleyle anlatmaya.
+2. **Ajan kurmak.** Kendi bilgisayarında çalışan ve hangi aracı kullanacağını seçen bir TypeScript programı.
+3. **Sui'de kimlik ve hafıza.** Bu ajana bir cüzdan, bir isim ve kapatıp açınca silinmeyen bir hafıza vermek.
+
+## Dört yapı taşı
+
+| Parça | Araç | Ne yapıyor |
+| --- | --- | --- |
+| Karar | OpenRouter | Hangi aracın çağrılacağını seçiyor |
+| Cüzdan | Sui | Yerel cüzdan oluşturuyor, testnet bakiyesini okuyor |
+| Kimlik | SuiNS | İsmi adrese çeviriyor |
+| Hafıza | Walrus Memory | Bilgileri oturumlar arasında hatırlıyor |
+
+Ajan bilerek sınırlı tutuldu. Bakiye okuyor, isim sorguluyor, ama para gönderemiyor. Varsayılan ağ da testnet.
+
+## Örnek alınacak kısım
+
+Bir dil modeli, doğru görünen ama yanlış bir bakiye yazabilir. Bu ajanda model sadece aracı seçiyor. Ekrandaki bakiye ya da adres, modelin yazdığı bir cümleden değil, doğrulanmış araç çıktısından geliyor.
+
+Sahnedeki fotoğrafta da görünüyor: ajanın yazdırdığı bilginin başında "Verified tool data", yani doğrulanmış araç verisi yazıyor.
+
+![Atölyede ajan büyük ekranda bir SuiNS ismini adrese çeviriyor](/img/sui/sahne.webp)
+
+Anahtarlar için de aynı mantık var. Cüzdan anahtarı yerel uygulamada kalıyor, modele gönderilmiyor.
+
+Bence bu kripto dışında da geçerli: **ne yapılacağına model karar versin, ne olduğunu düz kod söylesin.**
+
+## Etkinlik dışında
+
+![Gece kırmızı ışıklı Marina Bay Sands](/img/sui/marina-gece.webp "half")![Gece Serangoon Road'daki bir tapınağın önünde](/img/sui/serangoon.webp "half")
+
+## Kendin dene
+
+Slaytlar ve ajanın kodu açık. Git ve Node 22 yetiyor, iki link de yazının başında.
+`
+  },
+  {
+    slug: 'kayseri-pixel-war',
+    title: 'Kayseri Pixel War: bir şehri zincirde paylaşmak',
+    date: '2026-12-22',
+    readTime: '4 min',
+    tags: ['Monad', 'Solidity', 'Hackathon', 'Game'],
+    excerpt: "Monad Blitz Kayseri'de ekipçe yazdığımız oyun: 16 ilçe, dört takım ve her hamlesi gerçek bir işlem olan bir harita.",
+    cover: { src: '/img/pixel-war.webp', alt: 'Kayseri Pixel War tanıtım ekranı', altEn: 'Kayseri Pixel War title screen' },
+    projectLinks: [
+      { label: 'Oyna', labelEn: 'Play', href: 'https://kayseri-pixel-war.vercel.app', external: true },
+      { label: 'Kaynak kod', labelEn: 'Source code', href: 'https://github.com/altunbaymirac/Pixel-War-Monad', external: true }
+    ],
+    en: {
+      title: 'Kayseri Pixel War: Sharing a City on a Blockchain',
+      excerpt: 'The game our team wrote at Monad Blitz Kayseri: 16 districts, four teams and a map where every move is a real transaction.',
+      content: `
+On 19 December 2026 our team took part in Monad Blitz Kayseri and wrote **Kayseri Pixel War**. We had tried the idea in an earlier prototype, but the code in this repository was written from scratch on event day.
+
+## The game
+
+The 16 districts of Kayseri become a 128×128 pixel map. There are four teams: Pastırma, Mantı, Erciyes and Yağlama. You scan a QR code, pick a team and start taking land from your phone. The big screen in the room shows the same map live.
+
+You can only paint next to land your team already holds. That one rule turns scribbling into fronts, and fronts into strategy.
+
+## Why put it on a blockchain?
+
+Every move is a transaction on the Monad testnet, so the map does not live on our server. The part I find most interesting is the agents: small strategy contracts anyone can deploy. An agent sees its four neighbours and picks a direction. Its code and its decisions both run on chain.
+
+## What we measured
+
+On a local Hardhat network, 40 simulated players sent 1,480 transactions. All of them were confirmed, at about 72 transactions per second. That is a local test, not a testnet result.
+
+## What is not on chain yet
+
+Territory counts are on chain, but bonus points are calculated in the browser, so the host declares the winner. Moving the full score into the contract is the next step.
+
+Map data comes from OpenStreetMap contributors.
+`
+    },
+    content: `
+19 Aralık 2026'da ekipçe Monad Blitz Kayseri'ye katıldık ve **Kayseri Pixel War**'ı yazdık. Fikri daha önce bir prototiple denemiştik, ama bu depodaki kod etkinlik günü sıfırdan yazıldı.
+
+## Oyun
+
+Kayseri'nin 16 ilçesi 128×128 piksellik bir haritaya dönüşüyor. Dört takım var: Pastırma, Mantı, Erciyes ve Yağlama. QR kodu okutuyor, takımını seçiyor ve telefondan toprak almaya başlıyorsun. Salondaki büyük ekran aynı haritayı canlı gösteriyor.
+
+Sadece takımının toprağına bitişik yerleri boyayabiliyorsun. Bu tek kural karalamayı cepheye, cepheyi de stratejiye çeviriyor.
+
+## Neden zincirde?
+
+Her hamle Monad testnette bir işlem, yani harita bizim sunucumuzda durmuyor. Bence en ilginç kısım ajanlar: herkesin yükleyebildiği küçük strateji kontratları. Ajan dört komşusunu görüyor ve bir yön seçiyor. Hem kodu hem kararı zincirde çalışıyor.
+
+## Ne ölçtük?
+
+Yerel Hardhat ağında 40 simüle oyuncu 1.480 işlem gönderdi. Hepsi onaylandı, hız saniyede yaklaşık 72 işlemdi. Bu yerel bir test, testnet sonucu değil.
+
+## Henüz zincirde olmayan
+
+Toprak sayıları zincirde, ama bonus puanlar tarayıcıda hesaplanıyor. Bu yüzden kazananı oyunu yöneten kişi ilan ediyor. Sıradaki adım puanın tamamını kontrata taşımak.
+
+Harita verisi OpenStreetMap katkıcılarından geliyor.
+`
+  },
+  {
     slug: 'titresimli-gomlekten-lora-agina',
     title: 'Titreşimli gömlekten LoRa ağına',
     date: '2026-08-06',
@@ -1466,6 +1650,7 @@ export function localizePost(post, lang) {
     title: source.title,
     excerpt: source.excerpt,
     content: source.content,
+    cover: post.cover && { ...post.cover, alt: lang === 'en' ? post.cover.altEn : post.cover.alt },
     projectLinks: post.projectLinks?.map((link) => ({
       ...link,
       label: lang === 'en' ? link.labelEn || link.label : link.label

@@ -1,24 +1,28 @@
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import Navigation from './components/Navigation'
 import TerminalChatbot from './components/TerminalChatbot'
 import ErrorBoundary from './components/ErrorBoundary'
 import Home from './pages/Home'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
-import Projects from './pages/Projects'
-import Contact from './pages/Contact'
-import ConcreteWebDemo from './pages/ConcreteWebDemo'
-import DCESOFCDemo from './pages/DCESOFCDemo'
-import GeoSocialDemo from './pages/GeoSocialDemo'
-import MiniGames from './pages/MiniGames'
-import TakaslaPreview from './pages/TakaslaPreview'
-import CV from './pages/CV'
 import MatrixRain from './components/MatrixRain'
+import { useLanguage } from './contexts/LanguageContext'
+
+// Ana sayfa dışındaki sayfalar açılınca insin
+const Blog = lazy(() => import('./pages/Blog'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Contact = lazy(() => import('./pages/Contact'))
+const ConcreteWebDemo = lazy(() => import('./pages/ConcreteWebDemo'))
+const DCESOFCDemo = lazy(() => import('./pages/DCESOFCDemo'))
+const GeoSocialDemo = lazy(() => import('./pages/GeoSocialDemo'))
+const MiniGames = lazy(() => import('./pages/MiniGames'))
+const TakaslaPreview = lazy(() => import('./pages/TakaslaPreview'))
+const CV = lazy(() => import('./pages/CV'))
 
 function App() {
   const location = useLocation()
+  const { lang, t } = useLanguage()
   const searchParams = new URLSearchParams(location.search)
   const isConcreteWebPresentation =
     (location.pathname === '/demos/concreteweb' || location.pathname === '/demos/flare') &&
@@ -34,6 +38,15 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
+  // Yeni sayfa ortasından değil başından açılsın
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo(0, 0)
+  }, [location.pathname])
+
   return (
     <ErrorBoundary>
       <div className="relative min-h-screen bg-terminal-bg">
@@ -47,6 +60,7 @@ function App() {
           transition={{ duration: 0.5 }}
           className="relative z-10"
         >
+          <Suspense fallback={<p className="pt-32 text-center font-mono text-gray-400">{t.loading}</p>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<Blog />} />
@@ -62,6 +76,7 @@ function App() {
             <Route path="/games" element={<MiniGames />} />
             <Route path="/cv" element={<CV />} />
           </Routes>
+          </Suspense>
         </motion.div>
       </div>
     </ErrorBoundary>

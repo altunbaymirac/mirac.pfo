@@ -133,6 +133,10 @@ export default function BlogPost() {
           )}
         </motion.div>
 
+        {post.cover && (
+          <img src={post.cover.src} alt={post.cover.alt} className="w-full mb-8 border border-terminal-border" />
+        )}
+
         {/* Content */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -167,6 +171,28 @@ export default function BlogPost() {
                 <ul className="list-none space-y-2 mb-4">
                   {children}
                 </ul>
+              ),
+              // Başlığı "half" olan görseller ikili yan yana durur
+              img: ({ src, alt, title }) => (
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  className={title === 'half'
+                    ? 'inline-block w-[48%] odd:mr-[4%] aspect-[3/4] object-cover border border-terminal-border'
+                    : 'w-full border border-terminal-border'}
+                />
+              ),
+              table: ({ children }) => (
+                <div className="overflow-x-auto mb-4">
+                  <table className="w-full text-left text-sm text-gray-300">{children}</table>
+                </div>
+              ),
+              th: ({ children }) => (
+                <th className="border border-terminal-border px-3 py-2 text-terminal-secondary">{children}</th>
+              ),
+              td: ({ children }) => (
+                <td className="border border-terminal-border px-3 py-2">{children}</td>
               ),
               li: ({ children }) => (
                 <li className="flex items-start text-gray-300">

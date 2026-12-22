@@ -4,27 +4,23 @@ const LanguageContext = createContext()
 
 export const translations = {
   en: {
+    loading: 'Loading...',
     nav: {
       home: 'home', blog: 'blog', projects: 'projects',
       games: 'games', analytics: 'analytics', contact: 'contact', cv: 'cv'
     },
     home: {
-      subtitle: 'Engineering Student',
-      bio: 'I am a first-year Mechanical Engineering student at AGÜ, building practical web, simulation, and engineering projects while learning through real work.',
+      subtitle: 'I turn ideas into working products, from LoRa hardware to live mobile apps.',
+      bio: 'I am a second-year Mechanical Engineering student at AGÜ. I build web, mobile, simulation and hackathon projects, and I ship them.',
       btnProjects: 'VIEW PROJECTS',
       btnContact: 'CONTACT',
-      featuredTitle: 'Featured Projects',
+      featuredTitle: 'Featured Work',
+      allProjects: 'All projects',
       skillsTitle: 'Technical Skills',
       ctaTitle: "Let's Talk Projects",
-      ctaDesc: 'Reach out if you want to chat about ConcreteWeb, DCE-SOFC or anything else.',
+      ctaDesc: 'Write to me about an internship, a job or a website you need built.',
       ctaBtn: 'GET IN TOUCH',
       cvBtn: 'VIEW CV',
-      stats: [
-        { label: 'Projects', value: '6' },
-        { label: 'Technologies', value: '15+' },
-        { label: 'Lines of Code', value: '10k+' },
-        { label: 'Coffee Consumed', value: '∞' }
-      ],
       timelineTitle: 'Journey'
     },
     contact: {
@@ -40,8 +36,8 @@ export const translations = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'Live demos, 3D visualizations, and interactive APIs',
-      currentTitle: 'Current Projects'
+      subtitle: 'Everything I have built, from engineering simulations to games',
+      openModel: 'Open the 3D ConcreteWeb beacon'
     },
     blog: {
       title: 'Blog & Dev Log',
@@ -54,27 +50,23 @@ export const translations = {
     }
   },
   tr: {
+    loading: 'Yükleniyor...',
     nav: {
       home: 'anasayfa', blog: 'blog', projects: 'projeler',
       games: 'oyunlar', analytics: 'analitik', contact: 'iletişim', cv: 'özgeçmiş'
     },
     home: {
-      subtitle: 'Engineering Student',
-      bio: 'AGÜ Makine Mühendisliği 1. sınıf öğrencisiyim. Web, simülasyon ve mühendislik projeleri geliştirerek öğreniyor; fikirleri çalışan ürünlere dönüştürmeye odaklanıyorum.',
+      subtitle: 'LoRa cihazından yayındaki mobil uygulamaya, fikirleri çalışan ürüne dönüştürüyorum.',
+      bio: 'AGÜ Makine Mühendisliği 2. sınıf öğrencisiyim. Web, mobil, simülasyon ve hackathon projeleri geliştiriyor, bitirip yayına alıyorum.',
       btnProjects: 'PROJELERİ GÖR',
       btnContact: 'İLETİŞİM',
-      featuredTitle: 'Öne Çıkan Projeler',
+      featuredTitle: 'Öne Çıkan İşler',
+      allProjects: 'Tüm projeler',
       skillsTitle: 'Teknik Beceriler',
       ctaTitle: 'Projeler Hakkında Konuşalım',
-      ctaDesc: 'ConcreteWeb, DCE-SOFC veya başka bir proje hakkında sohbet etmek istersen yazabilirsin.',
+      ctaDesc: 'Staj, iş ya da yaptırmak istediğin bir site için bana yazabilirsin.',
       ctaBtn: 'İLETİŞİME GEÇ',
       cvBtn: 'CV\'Yİ GÖR',
-      stats: [
-        { label: 'Proje', value: '6' },
-        { label: 'Teknoloji', value: '15+' },
-        { label: 'Kod Satırı', value: '10k+' },
-        { label: 'Kahve', value: '∞' }
-      ],
       timelineTitle: 'Yolculuk'
     },
     contact: {
@@ -90,8 +82,8 @@ export const translations = {
     },
     projects: {
       title: 'Projeler',
-      subtitle: 'Canlı demolar, 3D görseller ve interaktif API\'lar',
-      currentTitle: 'Mevcut Projeler'
+      subtitle: 'Mühendislik simülasyonlarından oyunlara, yaptığım her şey',
+      openModel: '3D ConcreteWeb cihazını aç'
     },
     blog: {
       title: 'Blog & Geliştirme Günlüğü',
