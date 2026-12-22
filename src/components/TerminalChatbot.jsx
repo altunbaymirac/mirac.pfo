@@ -26,17 +26,17 @@ const RESPONSES_TR = {
   
   contact: "İletişim:\n• Email: mirac.altunbay@agu.edu.tr\n• GitHub: github.com/altunbaymirac\n• LinkedIn: Miraç Altunbay\n• Instagram: @altunbay.mirac\n\n/contact sayfasından form da doldurabilirsin!",
   
-  games: "Portfolio'da 2 retro oyun var! Snake ve Pong. /games sayfasından oynayabilirsin. Terminal aesthetic, pixel-perfect!",
+  games: "Mirac iki mobil oyun geliştiriyor:\n\n• Götür - 3D kurye şirketi oyunu\n• Boneless Bob - fizik bulmacası prototipi\n\nİkisi de /projects sayfasında.",
   
   cv: "Güncel özgeçmişi /cv sayfasında görüntüleyebilir ve yazdırma seçeneğiyle PDF olarak kaydedebilirsin.",
   
   default: [
-    "Hmm, tam anlayamadım. Şunları sorabilirsin:\n• Projeler hakkında\n• Eğitim/okul\n• İletişim bilgileri\n• Oyunlar\n• CV indirme",
-    "Bu konuda bilgim yok. 'projeler', 'iletişim', 'eğitim', 'cv' veya 'oyunlar' hakkında soru sorabilirsin!",
+    "Hmm, tam anlayamadım. Şunları sorabilirsin:\n• Projeler hakkında\n• Eğitim/okul\n• İletişim bilgileri\n• CV indirme",
+    "Bu konuda bilgim yok. 'projeler', 'iletişim', 'eğitim' veya 'cv' hakkında soru sorabilirsin!",
     "Anlamadım. 'help' yaz, sana yardımcı olayım!"
   ],
   
-  help: "Şunları sorabilirsin:\n\n• 'projeler' - Öne çıkan işler\n• 'lidia', 'sui', 'hackathon' - Yeni işler\n• 'concreteweb' - ConcreteWeb projesi detay\n• 'eğitim' veya 'okul' - Üniversite bilgisi\n• 'iletişim' - Email, sosyal medya\n• 'beceriler' veya 'skills' - Teknik yetenekler\n• 'oyunlar' - Mini games\n• 'cv' - CV sayfası"
+  help: "Şunları sorabilirsin:\n\n• 'projeler' - Öne çıkan işler\n• 'lidia', 'sui', 'hackathon' - Yeni işler\n• 'concreteweb' - ConcreteWeb projesi detay\n• 'eğitim' veya 'okul' - Üniversite bilgisi\n• 'iletişim' - Email, sosyal medya\n• 'beceriler' veya 'skills' - Teknik yetenekler\n• 'cv' - CV sayfası"
 }
 
 const RESPONSES_EN = {
@@ -62,30 +62,30 @@ const RESPONSES_EN = {
 
   contact: "Contact:\n• Email: mirac.altunbay@agu.edu.tr\n• GitHub: github.com/altunbaymirac\n• LinkedIn: Miraç Altunbay\n• Instagram: @altunbay.mirac\n\nYou can also use the form on the /contact page!",
 
-  games: "There are 2 retro games in the portfolio! Snake and Pong, playable on the /games page. Terminal aesthetic, pixel-perfect!",
+  games: "Mirac is developing two mobile games:\n\n• Götür - a 3D courier company game\n• Boneless Bob - a physics puzzle prototype\n\nBoth are on the /projects page.",
 
   cv: "You can view the current resume at /cv and save it as a PDF using the print option.",
 
   default: [
-    "Hmm, I didn't quite get that. You could ask about:\n• The projects\n• Education/school\n• Contact details\n• Games\n• Downloading the CV",
-    "I don't know about that one. Try asking about 'projects', 'contact', 'education', 'cv' or 'games'!",
+    "Hmm, I didn't quite get that. You could ask about:\n• The projects\n• Education/school\n• Contact details\n• Downloading the CV",
+    "I don't know about that one. Try asking about 'projects', 'contact', 'education' or 'cv'!",
     "I didn't understand. Type 'help' and I'll show you what I can do!"
   ],
 
-  help: "You can ask me about:\n\n• 'projects' - featured work\n• 'lidia', 'sui', 'hackathon' - recent work\n• 'concreteweb' - ConcreteWeb project details\n• 'education' or 'school' - university info\n• 'contact' - email, social media\n• 'skills' - technical abilities\n• 'games' - mini games\n• 'cv' - CV page"
+  help: "You can ask me about:\n\n• 'projects' - featured work\n• 'lidia', 'sui', 'hackathon' - recent work\n• 'concreteweb' - ConcreteWeb project details\n• 'education' or 'school' - university info\n• 'contact' - email, social media\n• 'skills' - technical abilities\n• 'cv' - CV page"
 }
 
 const UI = {
   tr: {
     welcome: "Merhaba! Ben Mirac'ın portfolio asistanıyım.\n\nHızlı komutlar:\n• 'projeler' - Tüm projeler\n• 'iletişim' - Email/sosyal medya\n• 'cv' - CV sayfası\n• 'help' - Tüm komutlar",
-    suggestions: ['projeler', 'ConcreteWeb nedir?', 'iletişim', 'cv', 'oyunlar'],
+    suggestions: ['projeler', 'ConcreteWeb nedir?', 'iletişim', 'cv'],
     typing: 'Yazıyor...',
     placeholder: 'Bir şey sor...',
     hint: "'help' yazarak komutları görebilirsin"
   },
   en: {
     welcome: "Hi! I'm Mirac's portfolio assistant.\n\nQuick commands:\n• 'projects' - all projects\n• 'contact' - email/social media\n• 'cv' - CV page\n• 'help' - all commands",
-    suggestions: ['projects', 'What is ConcreteWeb?', 'contact', 'cv', 'games'],
+    suggestions: ['projects', 'What is ConcreteWeb?', 'contact', 'cv'],
     typing: 'Typing...',
     placeholder: 'Ask me something...',
     hint: "Type 'help' to see the commands"
@@ -146,7 +146,7 @@ const getResponse = (message, lang = 'tr') => {
   }
   
   // Games
-  if (/(oyun|game|snake|pong|retro)/i.test(msg)) {
+  if (/(oyun|game|götür|bob)/i.test(msg)) {
     return RESPONSES.games
   }
   

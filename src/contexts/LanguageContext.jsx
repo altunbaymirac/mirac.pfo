@@ -7,7 +7,7 @@ export const translations = {
     loading: 'Loading...',
     nav: {
       home: 'home', blog: 'blog', projects: 'projects',
-      games: 'games', analytics: 'analytics', contact: 'contact', cv: 'cv'
+      analytics: 'analytics', contact: 'contact', cv: 'cv'
     },
     home: {
       subtitle: 'I turn ideas into working products, from LoRa hardware to live mobile apps.',
@@ -53,7 +53,7 @@ export const translations = {
     loading: 'Yükleniyor...',
     nav: {
       home: 'anasayfa', blog: 'blog', projects: 'projeler',
-      games: 'oyunlar', analytics: 'analitik', contact: 'iletişim', cv: 'özgeçmiş'
+      analytics: 'analitik', contact: 'iletişim', cv: 'özgeçmiş'
     },
     home: {
       subtitle: 'LoRa cihazından yayındaki mobil uygulamaya, fikirleri çalışan ürüne dönüştürüyorum.',

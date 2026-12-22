@@ -16,7 +16,6 @@ const Contact = lazy(() => import('./pages/Contact'))
 const ConcreteWebDemo = lazy(() => import('./pages/ConcreteWebDemo'))
 const DCESOFCDemo = lazy(() => import('./pages/DCESOFCDemo'))
 const GeoSocialDemo = lazy(() => import('./pages/GeoSocialDemo'))
-const MiniGames = lazy(() => import('./pages/MiniGames'))
 const TakaslaPreview = lazy(() => import('./pages/TakaslaPreview'))
 const CV = lazy(() => import('./pages/CV'))
 
@@ -73,7 +72,7 @@ function App() {
             <Route path="/demos/dce-sofc" element={<DCESOFCDemo />} />
             <Route path="/demos/geosocial" element={<GeoSocialDemo />} />
             <Route path="/demos/takasla" element={<TakaslaPreview />} />
-            <Route path="/games" element={<MiniGames />} />
+            <Route path="/games" element={<Navigate to="/" replace />} />
             <Route path="/cv" element={<CV />} />
           </Routes>
           </Suspense>
