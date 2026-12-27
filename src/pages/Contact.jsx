@@ -1,23 +1,41 @@
 import { useState } from 'react'
+import { useLanguage } from '../contexts/LanguageContext'
 import { motion } from 'framer-motion'
-import { Mail, Send, Github, Linkedin, Instagram, CheckCircle, MessageSquare, Clock } from 'lucide-react'
+import { Mail, Send, Github, Linkedin, Instagram, Copy, MessageSquare, Clock } from 'lucide-react'
+
+const EMAIL = 'mirac.altunbay@agu.edu.tr'
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-    type: 'collaboration'
-  })
-  const [submitted, setSubmitted] = useState(false)
+  const { t } = useLanguage()
+  const c = t.contact
+  const [formData, setFormData] = useState({ name: '', subject: '', message: '', type: 0 })
+  const [opened, setOpened] = useState(false)
+  const [copyState, setCopyState] = useState('copy')
 
+  const update = (field, value) => {
+    setFormData({ ...formData, [field]: value })
+    setOpened(false)
+    setCopyState('copy')
+  }
+
+  const subject = `[${c.types[formData.type]}] ${formData.subject}`
+  const body = `${formData.message}\n\n${formData.name}`
+
+  // There is no backend: the visitor sends the message from their own email app.
   const handleSubmit = (e) => {
     e.preventDefault()
-    // In production, send to backend/EmailJS
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
+    const encodedBody = encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodedBody}`
+    setOpened(true)
+  }
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`)
+      setCopyState('copied')
+    } catch {
+      setCopyState('copyFailed')
+    }
   }
 
   return (
@@ -30,10 +48,10 @@ export default function Contact() {
         >
           <h1 className="text-5xl font-bold text-terminal-text neon-glow mb-3 flex items-center gap-3">
             <MessageSquare size={28} aria-hidden="true" />
-            <span>Get In Touch</span>
+            <span>{c.title}</span>
           </h1>
           <p className="text-gray-400">
-            Let's collaborate on projects, discuss opportunities, or just chat about engineering
+            {c.subtitle}
           </p>
         </motion.div>
 
@@ -45,84 +63,70 @@ export default function Contact() {
             className="bg-terminal-darker border-2 border-terminal-text p-6"
           >
             <h2 className="text-xl font-bold text-terminal-secondary mb-6">
-              Send Message
+              {c.send}
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Contact Type */}
               <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2">
-                  CONTACT TYPE
+                <label htmlFor="contact-type" className="block text-xs font-mono text-gray-400 mb-2">
+                  {c.contactType}
                 </label>
                 <select
+                  id="contact-type"
                   value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+                  onChange={(e) => update('type', Number(e.target.value))}
                   className="w-full bg-terminal-bg border-2 border-terminal-border p-3 text-terminal-text font-mono focus:border-terminal-text outline-none"
                 >
-                  <option value="collaboration">Collaboration Inquiry</option>
-                  <option value="investor">Investor Contact</option>
-                  <option value="job">Job Opportunity</option>
-                  <option value="general">General Question</option>
+                  {c.types.map((label, i) => <option key={label} value={i}>{label}</option>)}
                 </select>
               </div>
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2">
-                  NAME
+                <label htmlFor="contact-name" className="block text-xs font-mono text-gray-400 mb-2">
+                  {c.name}
                 </label>
                 <input
                   type="text"
+                  id="contact-name"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => update('name', e.target.value)}
                   required
                   className="w-full bg-terminal-bg border-2 border-terminal-border p-3 text-terminal-text font-mono focus:border-terminal-text outline-none"
-                  placeholder="Your name"
-                />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2">
-                  EMAIL
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  required
-                  className="w-full bg-terminal-bg border-2 border-terminal-border p-3 text-terminal-text font-mono focus:border-terminal-text outline-none"
-                  placeholder="your.email@example.com"
+                  placeholder={c.namePlaceholder}
                 />
               </div>
 
               {/* Subject */}
               <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2">
-                  SUBJECT
+                <label htmlFor="contact-subject" className="block text-xs font-mono text-gray-400 mb-2">
+                  {c.subject}
                 </label>
                 <input
                   type="text"
+                  id="contact-subject"
                   value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  onChange={(e) => update('subject', e.target.value)}
                   required
                   className="w-full bg-terminal-bg border-2 border-terminal-border p-3 text-terminal-text font-mono focus:border-terminal-text outline-none"
-                  placeholder="What's this about?"
+                  placeholder={c.subjectPlaceholder}
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2">
-                  MESSAGE
+                <label htmlFor="contact-message" className="block text-xs font-mono text-gray-400 mb-2">
+                  {c.message}
                 </label>
                 <textarea
+                  id="contact-message"
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) => update('message', e.target.value)}
                   required
                   rows={6}
                   className="w-full bg-terminal-bg border-2 border-terminal-border p-3 text-terminal-text font-mono focus:border-terminal-text outline-none resize-none"
-                  placeholder="Your message here..."
+                  placeholder={c.messagePlaceholder}
                 />
               </div>
 
@@ -131,25 +135,29 @@ export default function Contact() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                disabled={submitted}
-                className={`w-full py-3 font-bold font-mono flex items-center justify-center space-x-2 transition-all ${
-                  submitted
-                    ? 'bg-green-500 border-2 border-green-500 text-white'
-                    : 'bg-terminal-text border-2 border-terminal-text text-terminal-bg hover:bg-transparent hover:text-terminal-text'
-                }`}
+                className="w-full py-3 font-bold font-mono flex items-center justify-center space-x-2 transition-all bg-terminal-text border-2 border-terminal-text text-terminal-bg hover:bg-transparent hover:text-terminal-text"
               >
-                {submitted ? (
-                  <>
-                    <CheckCircle size={20} />
-                    <span>MESSAGE SENT!</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={20} />
-                    <span>SEND MESSAGE</span>
-                  </>
-                )}
+                <Send size={20} aria-hidden="true" />
+                <span>{c.submit}</span>
               </motion.button>
+
+              <div role="status" className="text-sm text-gray-400">
+                {opened ? (
+                  <>
+                    {c.opened} <span className="text-terminal-secondary font-mono break-all">{EMAIL}</span>
+                  </>
+                ) : c.hint}
+              </div>
+              {opened && (
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="flex items-center gap-2 border-2 border-terminal-border px-4 py-2 text-sm font-mono text-terminal-text hover:border-terminal-text transition-colors"
+                >
+                  <Copy size={16} aria-hidden="true" />
+                  <span aria-live="polite">{c[copyState]}</span>
+                </button>
+              )}
             </form>
           </motion.div>
 
@@ -162,16 +170,16 @@ export default function Contact() {
             {/* Direct Contact */}
             <div className="bg-terminal-darker border-2 border-terminal-secondary p-6">
               <h2 className="text-xl font-bold text-terminal-secondary mb-4">
-                Direct Contact
+                {c.direct}
               </h2>
               <div className="space-y-3 text-sm">
                 <div className="flex items-center space-x-3">
                   <Mail size={18} className="text-terminal-text" />
                   <a
-                    href="mailto:mirac.altunbay@agu.edu.tr"
+                    href={`mailto:${EMAIL}`}
                     className="text-terminal-secondary hover:underline font-mono"
                   >
-                    mirac.altunbay@agu.edu.tr
+                    {EMAIL}
                   </a>
                 </div>
               </div>
@@ -180,7 +188,7 @@ export default function Contact() {
             {/* Social Links */}
             <div className="bg-terminal-darker border-2 border-terminal-text p-6">
               <h2 className="text-xl font-bold text-terminal-text mb-4">
-                Social & Professional
+                {c.social}
               </h2>
               <div className="space-y-3">
                 <motion.a
@@ -228,7 +236,7 @@ export default function Contact() {
             <div className="bg-terminal-bg border-2 border-terminal-border p-4">
               <p className="text-xs text-gray-500 font-mono flex items-center gap-2">
                 <Clock size={18} aria-hidden="true" />
-                <span><strong className="text-terminal-text">Response time:</strong> Usually within 24 hours</span>
+                <span><strong className="text-terminal-text">{c.responseLabel}</strong> {c.response}</span>
               </p>
             </div>
           </motion.div>

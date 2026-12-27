@@ -26,13 +26,17 @@ export const translations = {
     contact: {
       title: 'Get In Touch',
       subtitle: "Let's collaborate on projects, discuss opportunities, or just chat about engineering",
-      send: 'Send Message',
-      name: 'NAME', email: 'EMAIL', subject: 'SUBJECT', message: 'MESSAGE',
+      send: 'Write a Message',
+      name: 'NAME', subject: 'SUBJECT', message: 'MESSAGE',
+      namePlaceholder: 'Your name', subjectPlaceholder: "What's this about?", messagePlaceholder: 'Your message here...',
       contactType: 'CONTACT TYPE',
       types: ['Collaboration Inquiry', 'Investor Contact', 'Job Opportunity', 'General Question'],
-      submit: 'SEND MESSAGE', submitted: 'MESSAGE SENT!',
+      submit: 'OPEN IN EMAIL APP',
+      hint: 'Your email app opens with this message ready. It is sent when you press send there.',
+      opened: "Not sent yet: press send in your email app. If no app opened, copy the message and email it to",
+      copy: 'Copy message', copied: 'Copied!', copyFailed: 'Could not copy. Select the text and copy it by hand.',
       direct: 'Direct Contact', social: 'Social & Professional',
-      response: 'Response time: Usually within 24 hours'
+      responseLabel: 'Response time:', response: 'Usually within 24 hours'
     },
     projects: {
       title: 'Projects',
@@ -71,14 +75,18 @@ export const translations = {
     },
     contact: {
       title: 'İletişime Geç',
-      subtitle: 'Projeler üzerinde iş birliği, fırsatlar veya mühendislik hakkında sohbet için yaz',
-      send: 'Mesaj Gönder',
-      name: 'İSİM', email: 'E-POSTA', subject: 'KONU', message: 'MESAJ',
+      subtitle: 'Birlikte proje yapalım, fırsatları konuşalım ya da mühendislik üzerine sohbet edelim',
+      send: 'Mesaj Yaz',
+      name: 'İSİM', subject: 'KONU', message: 'MESAJ',
+      namePlaceholder: 'Adın', subjectPlaceholder: 'Ne hakkında?', messagePlaceholder: 'Mesajın...',
       contactType: 'İLETİŞİM TÜRÜ',
       types: ['İş Birliği', 'Yatırımcı', 'İş Teklifi', 'Genel Soru'],
-      submit: 'MESAJ GÖNDER', submitted: 'MESAJ GÖNDERİLDİ!',
-      direct: 'Direkt İletişim', social: 'Sosyal & Profesyonel',
-      response: 'Yanıt süresi: Genellikle 24 saat içinde'
+      submit: 'E-POSTA UYGULAMASINDA AÇ',
+      hint: 'E-posta uygulaman bu mesajla hazır açılır. Oradan gönder dediğinde bana ulaşır.',
+      opened: 'Henüz gönderilmedi: e-posta uygulamanda gönder tuşuna bas. Uygulama açılmadıysa mesajı kopyalayıp şu adrese at:',
+      copy: 'Mesajı kopyala', copied: 'Kopyalandı!', copyFailed: 'Kopyalanamadı. Metni seçip elle kopyalayabilirsin.',
+      direct: 'Doğrudan İletişim', social: 'Sosyal ve Profesyonel',
+      responseLabel: 'Yanıt süresi:', response: 'Genelde 24 saat içinde'
     },
     projects: {
       title: 'Projeler',
