@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 
 export default function MatrixRain() {
   const canvasRef = useRef(null)
+  const isArticle = useLocation().pathname.startsWith('/blog/')
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -38,7 +40,12 @@ export default function MatrixRain() {
       }
     }
 
-    const interval = setInterval(draw, 50)
+    // Cihazında animasyonu kapatanlara sabit bir desen göster
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      for (let i = 0; i < 200; i++) draw()
+    }
+    const interval = reduceMotion ? null : setInterval(draw, 50)
 
     const handleResize = () => {
       canvas.width = window.innerWidth
@@ -56,7 +63,7 @@ export default function MatrixRain() {
   return (
     <canvas
       ref={canvasRef}
-      className="matrix-bg fixed top-0 left-0 w-full h-full pointer-events-none z-0"
+      className={`matrix-bg ${isArticle ? 'matrix-bg-quiet' : ''} fixed top-0 left-0 w-full h-full pointer-events-none z-0`}
     />
   )
 }
