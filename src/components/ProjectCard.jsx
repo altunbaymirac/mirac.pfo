@@ -38,7 +38,7 @@ export default function ProjectCard({ project, wide = false, showImage = true })
       )}
       <div className="p-6 flex flex-col flex-1">
         <p className="text-xs font-mono text-terminal-accent mb-2">{project.tag[lang]}</p>
-        <h3 className={`font-bold text-terminal-text mb-3 ${wide ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>{project.name}</h3>
+        <h3 className={`font-bold neon-glow mb-3 ${wide ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>{project.name}</h3>
         <p className="text-gray-300 text-sm leading-relaxed mb-4">{project.description[lang]}</p>
 
         {facts.length > 0 && (

@@ -218,9 +218,9 @@ export default function TerminalChatbot() {
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(true)}
             className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-terminal-accent rounded-full flex items-center justify-center shadow-2xl border-2 border-terminal-text"
-            style={{ boxShadow: '0 0 20px rgba(0, 217, 255, 0.5)' }}
+            style={{ boxShadow: '0 0 20px rgba(0, 0, 0, 0.4)' }}
           >
-            <MessageCircle size={28} className="text-white" />
+            <MessageCircle size={28} className="text-terminal-bg" />
             <motion.div
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
@@ -238,20 +238,20 @@ export default function TerminalChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.8 }}
             className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-terminal-darker border-4 border-terminal-accent shadow-2xl flex flex-col"
-            style={{ boxShadow: '0 0 40px rgba(0, 217, 255, 0.3)' }}
+            style={{ boxShadow: '0 0 40px rgba(0, 0, 0, 0.4)' }}
           >
             {/* Header */}
             <div className="bg-terminal-accent p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Terminal size={24} className="text-white" />
+                <Terminal size={24} className="text-terminal-bg" />
                 <div>
-                  <div className="font-bold text-white">MIRAC.AI</div>
-                  <div className="text-xs text-white/80">Portfolio Assistant</div>
+                  <div className="font-bold text-terminal-bg">MIRAC.AI</div>
+                  <div className="text-xs text-terminal-bg/80">Portfolio Assistant</div>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-white/20 p-2 rounded"
+                className="text-terminal-bg hover:bg-black/10 p-2 rounded"
               >
                 <X size={20} />
               </button>
@@ -268,7 +268,7 @@ export default function TerminalChatbot() {
                 >
                   <div className={`max-w-[80%] p-3 ${
                     msg.type === 'user'
-                      ? 'bg-terminal-secondary text-white'
+                      ? 'bg-terminal-secondary text-terminal-bg'
                       : 'bg-terminal-darker border-2 border-terminal-accent text-terminal-text'
                   } font-mono text-sm whitespace-pre-wrap`}>
                     {msg.type === 'bot' && <Zap size={14} className="inline mr-2 text-terminal-accent" />}
@@ -301,7 +301,7 @@ export default function TerminalChatbot() {
                     <button
                       key={i}
                       onClick={() => handleSend(suggestion)}
-                      className="px-3 py-1 bg-terminal-bg border border-terminal-accent text-terminal-accent text-xs font-mono hover:bg-terminal-accent hover:text-white transition-all"
+                      className="px-3 py-1 bg-terminal-bg border border-terminal-accent text-terminal-accent text-xs font-mono hover:bg-terminal-accent hover:text-terminal-bg transition-all"
                     >
                       {suggestion}
                     </button>
@@ -323,7 +323,7 @@ export default function TerminalChatbot() {
                   disabled={!input.trim()}
                   className={`px-4 py-2 ${
                     input.trim()
-                      ? 'bg-terminal-accent text-white hover:opacity-80'
+                      ? 'bg-terminal-accent text-terminal-bg hover:opacity-80'
                       : 'bg-gray-700 text-gray-500 cursor-not-allowed'
                   } font-bold transition-all`}
                 >

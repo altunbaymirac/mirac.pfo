@@ -215,7 +215,7 @@ export default function BlogPost() {
                       PreTag="div"
                       customStyle={{
                         margin: 0,
-                        background: '#0a0e27',
+                        background: '#10151f',
                         fontSize: '0.85rem',
                       }}
                       {...props}

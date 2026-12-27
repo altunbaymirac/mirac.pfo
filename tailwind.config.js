@@ -8,12 +8,12 @@ export default {
     extend: {
       colors: {
         terminal: {
-          bg: '#0a0e27',
-          darker: '#050711',
-          border: '#1a1d35',
-          text: '#00ff41',
-          secondary: '#00d9ff',
-          accent: '#ff6b35',
+          bg: '#10151f',
+          darker: '#0b0f17',
+          border: '#273040',
+          text: '#7cc796',
+          secondary: '#82b4c8',
+          accent: '#d39a74',
         }
       },
       fontFamily: {
@@ -30,8 +30,8 @@ export default {
           '50%': { transform: 'translateY(-20px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px rgba(0, 255, 65, 0.5)' },
-          '100%': { boxShadow: '0 0 20px rgba(0, 255, 65, 0.8)' },
+          '0%': { boxShadow: '0 0 5px rgba(124, 199, 150, 0.3)' },
+          '100%': { boxShadow: '0 0 20px rgba(124, 199, 150, 0.3)' },
         }
       }
     },
