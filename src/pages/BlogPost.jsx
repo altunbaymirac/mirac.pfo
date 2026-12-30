@@ -7,7 +7,8 @@ import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { ArrowLeft, Calendar, Clock, Share2, Copy, Check, ExternalLink } from 'lucide-react'
 import { blogPosts, localizePost } from '../data/blogPosts'
 import { useLanguage } from '../contexts/LanguageContext'
-import { useState } from 'react'
+import { pageTitle } from '../data/pageMeta'
+import { useEffect, useState } from 'react'
 
 export default function BlogPost() {
   const { slug } = useParams()
@@ -15,6 +16,10 @@ export default function BlogPost() {
   const source = blogPosts.find(p => p.slug === slug)
   const post = source ? localizePost(source, lang) : null
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (post) document.title = pageTitle(post.title)
+  }, [post?.title])
 
   if (!post) {
     return (

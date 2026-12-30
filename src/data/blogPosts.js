@@ -1,6 +1,7 @@
 export const blogPosts = [
   {
     slug: 'sui-basecamp-singapur',
+    ogImage: '/img/og/sui-basecamp.jpg',
     title: "Kayseri'den Singapur'a: Sui Basecamp'te atölye verdik",
     date: '2026-12-22',
     readTime: '4 min',
@@ -122,6 +123,7 @@ Slaytlar ve ajanın kodu açık. Git ve Node 22 yetiyor, iki link de yazının b
   },
   {
     slug: 'kayseri-pixel-war',
+    ogImage: '/img/og/pixel-war.jpg',
     title: 'Kayseri Pixel War: bir şehri zincirde paylaşmak',
     date: '2026-12-22',
     readTime: '4 min',
@@ -185,6 +187,7 @@ Harita verisi OpenStreetMap katkıcılarından geliyor.
   },
   {
     slug: 'titresimli-gomlekten-lora-agina',
+    ogImage: '/img/og/titresimli-gomlek.jpg',
     title: 'Titreşimli gömlekten LoRa ağına',
     date: '2026-08-06',
     readTime: '8 min',
@@ -331,6 +334,7 @@ Sekiz yıl önce omuz için titreşim motoru yerleştiriyordum. Sanırım aslın
   },
   {
     slug: 'geosocial-interaktif-demo',
+    ogImage: '/img/og/geosocial.jpg',
     title: 'GeoSocial: Uygulamayı Tarayıcıda Canlandırmak',
     date: '2026-07-28',
     readTime: '5 min',
@@ -474,6 +478,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'concreteweb-triage-demo',
+    ogImage: '/img/og/concreteweb.jpg',
     title: 'ConcreteWeb: Haritadan Triyaj Ekranına',
     date: '2026-07-28',
     readTime: '6 min',
@@ -650,6 +655,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'takaslat-nedir',
+    ogImage: '/img/og/takaslat.jpg',
     title: 'Takaslat Nedir? Parasız Alışverişin Altyapısı',
     date: '2026-06-23',
     readTime: '4 min',
@@ -755,6 +761,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'geosocial-nedir',
+    ogImage: '/img/og/geosocial.jpg',
     title: 'GeoSocial Nedir? Konuma Bağlı Sosyal Ağ',
     date: '2026-06-16',
     readTime: '4 min',
@@ -848,6 +855,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'dce-sofc-nedir',
+    ogImage: '/img/og/dce-sofc.jpg',
     title: 'DCE-SOFC Nedir? Geminin Dijital İkizi',
     date: '2026-06-09',
     readTime: '5 min',
@@ -947,6 +955,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'concreteweb-nedir',
+    ogImage: '/img/og/concreteweb.jpg',
     title: 'ConcreteWeb Nedir? Enkaz Altından Konuşan Cihaz',
     date: '2026-06-02',
     readTime: '5 min',
@@ -1059,6 +1068,7 @@ Makine Mühendisliği, AGÜ
   },
   {
     slug: 'fedagrup-insaat-web-sitesi',
+    ogImage: '/img/og/fedagrup.jpg',
     title: 'FedaGrup: Kurumsal İnşaat Web Sitesi',
     date: '2026-05-20',
     readTime: '4 min',
@@ -1114,6 +1124,7 @@ Bu proje bana teknik taraftan çok ürün tarafını öğretti. Bir firma sitesi
   },
   {
     slug: 'takaslat-marketplace',
+    ogImage: '/img/og/takaslat.jpg',
     title: 'Takaslat: Takas Odaklı Marketplace',
     date: '2026-05-20',
     readTime: '5 min',
@@ -1205,6 +1216,7 @@ Bu proje bana product thinking'i öğretti. Bir marketplace'te kullanıcı güve
   },
   {
     slug: 'concreteweb-6-subat',
+    ogImage: '/img/og/concreteweb.jpg',
     title: 'ConcreteWeb: 6 Şubat\'tan Doğan Fikir',
     date: '2025-01-10',
     readTime: '8 min',
@@ -1341,6 +1353,7 @@ Bu proje bir fikir olarak başladı, ama gerçek hayatta işe yarayabileceğine 
   },
   {
     slug: 'dce-sofc-neden-amonyak',
+    ogImage: '/img/og/dce-sofc.jpg',
     title: 'DCE-SOFC: Neden Amonyak Yakıt?',
     date: '2025-01-05',
     readTime: '6 min',
@@ -1488,6 +1501,7 @@ Bu zorluklar çözülebilir. Yeşil denizcilik geleceği bu yönde gidiyor, en a
   },
   {
     slug: 'react-native-vs-flutter',
+    ogImage: '/img/og/react-native-flutter.jpg',
     title: 'React Native vs Flutter: GeoSocial Tecrübem',
     date: '2024-12-28',
     readTime: '5 min',

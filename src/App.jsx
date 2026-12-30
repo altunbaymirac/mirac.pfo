@@ -7,6 +7,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Home from './pages/Home'
 import MatrixRain from './components/MatrixRain'
 import { useLanguage } from './contexts/LanguageContext'
+import { PAGE_META, pageTitle } from './data/pageMeta'
 
 // Ana sayfa dışındaki sayfalar açılınca insin
 const Blog = lazy(() => import('./pages/Blog'))
@@ -40,6 +41,12 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+
+  // Blog posts set their own title in BlogPost
+  useEffect(() => {
+    const meta = PAGE_META[location.pathname.replace(/\/+$/, '') || '/']
+    if (meta) document.title = pageTitle(meta.title[lang])
+  }, [location.pathname, lang])
 
   // Yeni sayfa ortasından değil başından açılsın
   useEffect(() => {
