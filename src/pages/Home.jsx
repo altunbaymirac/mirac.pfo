@@ -373,7 +373,7 @@ export default function Home() {
       </section>
 
       <Suspense fallback={null}>
-        <VisitorCounter embedded />
+        <VisitorCounter />
       </Suspense>
     </div>
   )
