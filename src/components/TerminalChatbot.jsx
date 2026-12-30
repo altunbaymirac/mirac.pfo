@@ -79,6 +79,8 @@ const UI = {
   tr: {
     welcome: "Merhaba! Ben Mirac'ın portfolio asistanıyım.\n\nHızlı komutlar:\n• 'projeler' - Tüm projeler\n• 'iletişim' - Email/sosyal medya\n• 'cv' - CV sayfası\n• 'help' - Tüm komutlar",
     suggestions: ['projeler', 'ConcreteWeb nedir?', 'iletişim', 'cv'],
+    open: 'Sohbeti aç',
+    close: 'Sohbeti kapat',
     typing: 'Yazıyor...',
     placeholder: 'Bir şey sor...',
     hint: "'help' yazarak komutları görebilirsin"
@@ -86,6 +88,8 @@ const UI = {
   en: {
     welcome: "Hi! I'm Mirac's portfolio assistant.\n\nQuick commands:\n• 'projects' - all projects\n• 'contact' - email/social media\n• 'cv' - CV page\n• 'help' - all commands",
     suggestions: ['projects', 'What is ConcreteWeb?', 'contact', 'cv'],
+    open: 'Open chat',
+    close: 'Close chat',
     typing: 'Typing...',
     placeholder: 'Ask me something...',
     hint: "Type 'help' to see the commands"
@@ -217,15 +221,11 @@ export default function TerminalChatbot() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-terminal-accent rounded-full flex items-center justify-center shadow-2xl border-2 border-terminal-text"
-            style={{ boxShadow: '0 0 20px rgba(0, 0, 0, 0.4)' }}
+            aria-label={ui.open}
+            // On phones it sits in the top bar so it never covers page content
+            className="fixed top-3 right-[4.5rem] w-10 h-10 md:top-auto md:right-6 md:bottom-6 md:w-14 md:h-14 z-50 bg-terminal-accent rounded-full flex items-center justify-center md:shadow-2xl"
           >
-            <MessageCircle size={28} className="text-terminal-bg" />
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white"
-            />
+            <MessageCircle size={22} className="text-terminal-bg" aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -237,7 +237,7 @@ export default function TerminalChatbot() {
             initial={{ opacity: 0, y: 100, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.8 }}
-            className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-terminal-darker border-4 border-terminal-accent shadow-2xl flex flex-col"
+            className="fixed inset-x-3 top-20 bottom-3 md:left-auto md:top-auto md:right-6 md:bottom-6 z-50 md:w-96 md:h-[600px] md:max-h-[calc(100vh-7rem)] bg-terminal-darker border-4 border-terminal-accent shadow-2xl flex flex-col"
             style={{ boxShadow: '0 0 40px rgba(0, 0, 0, 0.4)' }}
           >
             {/* Header */}
@@ -251,6 +251,7 @@ export default function TerminalChatbot() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
+                aria-label={ui.close}
                 className="text-terminal-bg hover:bg-black/10 p-2 rounded"
               >
                 <X size={20} />
@@ -316,7 +317,7 @@ export default function TerminalChatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder={ui.placeholder}
-                  className="flex-1 bg-terminal-bg border-2 border-terminal-border text-terminal-text px-4 py-2 font-mono text-sm focus:outline-none focus:border-terminal-accent"
+                  className="flex-1 min-w-0 bg-terminal-bg border-2 border-terminal-border text-terminal-text px-4 py-2 font-mono text-sm focus:outline-none focus:border-terminal-accent"
                 />
                 <button
                   onClick={() => handleSend()}
